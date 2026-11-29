@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D I S C R E E T — Dossier Template</title>
+<style>
+  @font-face { font-family: "Bebas Neue"; src: url("../type/BebasNeue.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Special Elite"; src: url("../type/SpecialElite.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url("../type/CormorantItalic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+  @font-face { font-family: "Pinyon Script"; src: url("../type/PinyonScript.woff2") format("woff2"); font-display: swap; }
+  :root { --ink: #000; --paper: #fff; --g8: #2B2B2B; --g5: #6E6E6E; --g3: #C4C4C4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d7d7d7; color: var(--ink); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .toolbar { position: sticky; top: 0; z-index: 9; display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 18px; background: #000; color: #fff; }
+  .toolbar span { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #C4C4C4; }
+  .toolbar button { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; background: #fff; color: #000; border: 0; padding: 8px 14px; cursor: pointer; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 18px auto 40px; background: var(--paper); padding: 15mm 16mm; position: relative; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+  .brand { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .42em; }
+  .meta { font-family: "Special Elite", monospace; font-size: 7.5px; letter-spacing: .16em; text-align: right; color: var(--g5); line-height: 1.9; }
+  h1 { font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-weight: 400; font-size: 46px; line-height: .9; letter-spacing: .01em; margin: 14px 0 2px; text-transform: uppercase; }
+  .sub { font-family: "Special Elite", monospace; font-size: 8px; letter-spacing: .2em; text-transform: uppercase; color: var(--g5); margin-bottom: 14px; }
+  .rows { border-top: 1px solid var(--ink); margin-bottom: 14px; }
+  .row { display: grid; grid-template-columns: 30mm 1fr; border-bottom: 1px solid #dfdfdf; font-family: "Special Elite", monospace; font-size: 8.5px; letter-spacing: .1em; }
+  .row b { font-weight: 400; padding: 5px 6px 5px 0; color: var(--g5); text-transform: uppercase; }
+  .row span { padding: 5px 0; min-height: 22px; outline: none; }
+  .row span:focus { background: #F4F4F4; }
+  h2 { font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .05em; text-transform: uppercase; margin: 16px 0 6px; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+  p.note { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 12px; color: var(--g8); margin: 0 0 8px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .box { border: 1px solid var(--ink); padding: 7px 8px; min-height: 42mm; }
+  .box h3 { font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-weight: 400; font-size: 14px; letter-spacing: .08em; margin: 0 0 4px; text-transform: uppercase; }
+  .box .d { font-family: "Special Elite", monospace; font-size: 6.6px; letter-spacing: .16em; color: var(--g5); text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .box .f { min-height: 28mm; outline: none; font-size: 9px; line-height: 1.7; color: var(--g8); }
+  .box .f:focus { background: #F4F4F4; }
+  ul.clean { margin: 4px 0 0; padding-left: 14px; font-size: 9px; line-height: 1.8; color: var(--g8); }
+  .stamp { position: absolute; right: 16mm; bottom: 14mm; border: 1px solid var(--ink); padding: 4px 8px; font-family: "Special Elite", monospace; font-size: 7px; letter-spacing: .22em; transform: rotate(-4deg); }
+  .sig { font-family: "Pinyon Script", cursive; font-size: 24px; margin-top: 2px; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; border-top: 1px solid var(--ink); padding-top: 5px; font-family: "Special Elite", monospace; font-size: 6.4px; letter-spacing: .16em; color: var(--g5); }
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { margin: 0; width: auto; min-height: auto; padding: 14mm 15mm; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>Dossier template — type directly on the sheet</span>
+  <button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="sheet">
+  <div class="top">
+    <div class="brand">D I S C R E E T</div>
+    <div class="meta">FILE 12 / PERSONAL DOSSIER<br />FROM LEARNER, BY LEARNERS</div>
+  </div>
+
+  <h1 contenteditable="true">Your name here</h1>
+  <div class="sub">Career dossier — 30 / 60 / 90</div>
+
+  <div class="rows">
+    <div class="row"><b>Arena</b><span contenteditable="true">School / College / Online / Project</span></div>
+    <div class="row"><b>Venue</b><span contenteditable="true">Where the work happens</span></div>
+    <div class="row"><b>Profile</b><span contenteditable="true">Gray — Strategy &amp; Synthesis</span></div>
+    <div class="row"><b>Call sign</b><span contenteditable="true">Two words you answer to</span></div>
+  </div>
+
+  <h2>The Read</h2>
+  <p class="note" contenteditable="true">One honest paragraph. What is true now, what is borrowed, what is missing.</p>
+
+  <h2>The Plan</h2>
+  <div class="three">
+    <div class="box">
+      <h3>First 30 Days</h3><span class="d">Foundation</span>
+      <div class="f" contenteditable="true">What gets built, who it is shown to, what evidence remains.</div>
+    </div>
+    <div class="box">
+      <h3>60 Days</h3><span class="d">Traction</span>
+      <div class="f" contenteditable="true">Where the work meets an audience, a client or a deadline.</div>
+    </div>
+    <div class="box">
+      <h3>90 Days</h3><span class="d">Proof</span>
+      <div class="f" contenteditable="true">What exists at the end that did not exist at the start.</div>
+    </div>
+  </div>
+
+  <h2>What You Unlearn</h2>
+  <ul class="clean" contenteditable="true">
+    <li>Degree equals career.</li>
+    <li>Visibility equals value.</li>
+    <li>Credentials before craft.</li>
+  </ul>
+
+  <h2>Basic Library</h2>
+  <ul class="clean" contenteditable="true">
+    <li>A profile that says one thing clearly.</li>
+    <li>One piece of proof, documented.</li>
+    <li>One room that expects you to speak.</li>
+  </ul>
+
+  <div class="stamp">ALREADY HERE</div>
+
+  <div class="sig">Afshan</div>
+  <div style="font-family:'Special Elite',monospace;font-size:6.4px;letter-spacing:.2em;color:#6E6E6E">DESIGNED BY AFSHAN SOHRAB — MASTER OF YIN</div>
+
+  <div class="foot">
+    <span>D I S C R E E T / GROWTH.DISCREET@GMAIL.COM</span>
+    <span>PAGE 01 / 01</span>
+  </div>
+</div>
+
+</body>
+</html>

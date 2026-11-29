@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resources — D I S C R E E T</title>
+<meta name="description" content="Open resources for D I S C R E E T: vector marks, the print dossier template, photographic plates, the type stack, and the reading shelf." />
+<link rel="icon" href="assets/marks/favicon.svg" type="image/svg+xml" />
+<style>
+  @font-face { font-family: "Bebas Neue"; src: url("./assets/type/BebasNeue.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Special Elite"; src: url("./assets/type/SpecialElite.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Pinyon Script"; src: url("./assets/type/PinyonScript.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url("./assets/type/CormorantItalic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+
+  :root { --bg:#000; --fg:#fff; --g9:#141414; --g8:#2B2B2B; --g5:#6E6E6E; --g3:#C4C4C4; --g1:#F4F4F4; --line:rgba(255,255,255,.18); --soft:rgba(255,255,255,.09); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background:#fff; color:#000; }
+  .display { font-family:"Bebas Neue","Arial Narrow",sans-serif; text-transform:uppercase; line-height:.88; letter-spacing:.01em; font-weight:400; }
+  .label { font-family:"Special Elite",monospace; font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--g5); }
+  .wrap { max-width:1320px; margin:0 auto; padding:0 32px; }
+
+  .topbar { position:sticky; top:0; z-index:20; background:rgba(0,0,0,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .topbar-in { max-width:1320px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .brand { font-family:"Special Elite",monospace; font-size:12px; letter-spacing:.5em; text-transform:uppercase; }
+  .topnav { display:flex; gap:26px; align-items:center; }
+  .topnav a { font-family:"Special Elite",monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--g3); }
+  .topnav a:hover { color:#fff; }
+  .topnav a.live { border:1px solid var(--line); padding:8px 12px; color:#fff; }
+
+  .hero { padding:76px 0 46px; border-bottom:1px solid var(--line); }
+  .hero-grid { display:grid; grid-template-columns:1fr 300px; gap:48px; align-items:end; }
+  .hero h1 { font-family:"Bebas Neue","Arial Narrow",sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(3.6rem,10vw,9rem); margin:16px 0 0; }
+  .hero h1 em { display:block; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; text-transform:none; font-size:.3em; letter-spacing:0; color:var(--g3); margin-top:10px; }
+  .lede { max-width:60ch; margin-top:26px; color:var(--g3); font-size:15px; line-height:1.8; }
+  .hero-meta { border-left:1px solid var(--line); padding-left:24px; font-family:"Special Elite",monospace; font-size:9px; line-height:2.2; letter-spacing:.12em; text-transform:uppercase; color:var(--g5); }
+  .hero-meta b { color:#fff; font-weight:400; }
+
+  .rack { padding:12px 0 90px; }
+  .cat { border-top:1px solid var(--line); padding:46px 0 6px; scroll-margin-top:80px; }
+  .cat:first-child { border-top:0; }
+  .cat-head { display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .cat h2 { font-size:clamp(2rem,4.4vw,3.4rem); margin:8px 0 8px; }
+  .cat p.intro { max-width:66ch; color:var(--g3); font-size:14px; line-height:1.85; margin:0 0 20px; }
+
+  .rows { border-top:1px solid var(--soft); }
+  .item { display:grid; grid-template-columns:1.4fr 1fr 1fr auto; gap:18px; align-items:center; border-bottom:1px solid var(--soft); padding:14px 0; }
+  .item .nm { font-family:"Bebas Neue","Arial Narrow",sans-serif; font-size:1.35rem; letter-spacing:.05em; text-transform:uppercase; }
+  .item .ds { color:var(--g5); font-size:12px; line-height:1.5; }
+  .item .fm { font-family:"Special Elite",monospace; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--g5); }
+  .item .dl { font-family:"Special Elite",monospace; font-size:9px; letter-spacing:.18em; text-transform:uppercase; border:1px solid var(--line); padding:7px 11px; white-space:nowrap; color:#fff; }
+  .item .dl:hover { background:#fff; color:#000; }
+
+  .marks { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--soft); border:1px solid var(--soft); margin:6px 0 22px; }
+  .mark { background:#000; padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+  .mark .art { height:150px; display:flex; align-items:center; justify-content:center; }
+  .mark .art svg, .mark .art img { max-height:130px; max-width:100%; }
+  .mark .art.on-white { background:#fff; }
+  .mark .nm { font-family:"Bebas Neue","Arial Narrow",sans-serif; font-size:1.15rem; letter-spacing:.06em; text-transform:uppercase; }
+  .mark .row2 { display:flex; justify-content:space-between; align-items:center; }
+  .mark .fm { font-family:"Special Elite",monospace; font-size:8px; letter-spacing:.16em; color:var(--g5); text-transform:uppercase; }
+
+  .plates { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--soft); border:1px solid var(--soft); }
+  .plate { background:#000; position:relative; }
+  .plate img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; filter:grayscale(1) contrast(1.05); transition:filter .35s cubic-bezier(.22,1,.36,1); }
+  .plate:hover img { filter:grayscale(0) contrast(1); }
+  .plate .cap { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; gap:10px; padding:10px 12px; background:linear-gradient(transparent,rgba(0,0,0,.86)); font-family:"Special Elite",monospace; font-size:8px; letter-spacing:.14em; text-transform:uppercase; color:var(--g3); }
+  .plate .cap a { color:#fff; border-bottom:1px solid rgba(255,255,255,.4); }
+
+  .typeset { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--soft); border:1px solid var(--soft); margin-bottom:8px; }
+  .type { background:#000; padding:24px; min-height:170px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+  .type .sample { font-size:2.4rem; line-height:1; }
+  .type .meta { font-family:"Special Elite",monospace; font-size:8.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--g5); }
+  .type .meta a { color:#fff; border-bottom:1px solid rgba(255,255,255,.35); }
+
+  .shelf { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; }
+  .book { display:grid; grid-template-columns:34px 1fr; gap:14px; border-top:1px solid var(--soft); padding:14px 0; }
+  .book .ix { font-family:"Special Elite",monospace; font-size:9px; letter-spacing:.1em; color:var(--g5); padding-top:4px; }
+  .book .t { font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:19px; color:#fff; }
+  .book .a { font-family:"Special Elite",monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--g5); margin-top:3px; }
+
+  .use { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:6px; }
+  .card { border:1px solid var(--line); padding:22px 24px; }
+  .card .label { display:block; margin-bottom:10px; }
+  .card p { color:var(--g3); font-size:13.5px; line-height:1.8; margin:0; }
+  .card p + p { margin-top:8px; }
+
+  footer { border-top:1px solid var(--line); padding:40px 0 56px; }
+  .foot { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap; }
+  .foot .display { font-size:1.6rem; }
+
+  @media (max-width:1000px) {
+    .marks { grid-template-columns:1fr 1fr; }
+    .plates { grid-template-columns:1fr 1fr; }
+    .typeset, .shelf, .use { grid-template-columns:1fr; }
+  }
+  @media (max-width:760px) {
+    .hero-grid { grid-template-columns:1fr; }
+    .hero-meta { border-left:0; border-top:1px solid var(--line); padding:16px 0 0; }
+    .topnav a:not(.live) { display:none; }
+    .item { grid-template-columns:1fr auto; }
+    .item .ds, .item .fm { display:none; }
+    .marks, .plates { grid-template-columns:1fr; }
+    .wrap { padding:0 20px; }
+    .topbar-in { padding:12px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./">D&nbsp;I&nbsp;S&nbsp;C&nbsp;R&nbsp;E&nbsp;E&nbsp;T</a>
+    <nav class="topnav">
+      <a href="https://diocese-trees.github.io/discreet/">Live site ↗</a>
+      <a href="https://diocese-trees.github.io/discreet-documentation/">Documentation ↗</a>
+      <a href="https://github.com/Diocese-trees/discreet">Source ↗</a>
+      <a class="live" href="./index.html">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label">Open shelf / download freely</span>
+      <h1>RESOURCES<em>marks, paper and proof</em></h1>
+      <p class="lede">Everything the initiative uses in public: the vector marks, the fillable dossier, the photographic plates, the type stack and the reading shelf. Take what you need. Credit what you take.</p>
+    </div>
+    <div class="hero-meta">
+      <div><b>MARKS</b> 05 FILES</div>
+      <div><b>TEMPLATES</b> 02</div>
+      <div><b>PLATES</b> 10</div>
+      <div><b>TYPE</b> 06 · OFL</div>
+      <div><b>UPDATED</b> 29 / 11 / 2026</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap rack">
+
+  <section class="cat" id="marks">
+    <div class="cat-head">
+      <div>
+        <span class="label">01 / Identity</span>
+        <h2 class="display">MARKS</h2>
+      </div>
+      <span class="label">SVG · VECTOR</span>
+    </div>
+    <p class="intro">Ink versions are built for light grounds, paper versions for dark ones. Both are transparent and scale without loss. The seal is a signature: do not redraw it, recolour it, or place it inside another shape.</p>
+    <div class="marks">
+      <div class="mark">
+        <div class="art on-white"><img src="assets/marks/inyo-ink.svg" alt="In'yō mark, ink version" /></div>
+        <div><div class="nm">In’yō / Ink</div><div class="row2"><span class="fm">SVG · for light</span><a class="fm" href="assets/marks/inyo-ink.svg" download>Download ↓</a></div></div>
+      </div>
+      <div class="mark">
+        <div class="art"><img src="assets/marks/inyo-paper.svg" alt="In'yō mark, paper version" /></div>
+        <div><div class="nm">In’yō / Paper</div><div class="row2"><span class="fm">SVG · for dark</span><a class="fm" href="assets/marks/inyo-paper.svg" download>Download ↓</a></div></div>
+      </div>
+      <div class="mark">
+        <div class="art on-white"><img src="assets/marks/seal-ink.svg" alt="Clasped-hands seal, ink version" /></div>
+        <div><div class="nm">Seal / Ink</div><div class="row2"><span class="fm">SVG · for light</span><a class="fm" href="assets/marks/seal-ink.svg" download>Download ↓</a></div></div>
+      </div>
+      <div class="mark">
+        <div class="art"><img src="assets/marks/seal-paper.svg" alt="Clasped-hands seal, paper version" /></div>
+        <div><div class="nm">Seal / Paper</div><div class="row2"><span class="fm">SVG · for dark</span><a class="fm" href="assets/marks/seal-paper.svg" download>Download ↓</a></div></div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="item">
+        <div class="nm">Favicon</div>
+        <div class="ds">The 32px application mark used across the site.</div>
+        <div class="fm">SVG · 366 B</div>
+        <a class="dl" href="assets/marks/favicon.svg" download>Download ↓</a>
+      </div>
+      <div class="item">
+        <div class="nm">Seal / Original plate</div>
+        <div class="ds">The photographic seal plate used in documentary contexts.</div>
+        <div class="fm">JPG · 1600px</div>
+        <a class="dl" href="assets/plates/seal-original.jpg" download>Download ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="templates">
+    <div class="cat-head">
+      <div>
+        <span class="label">02 / Paper</span>
+        <h2 class="display">TEMPLATES</h2>
+      </div>
+      <span class="label">A4 · PRINT-READY</span>
+    </div>
+    <p class="intro">The dossier is the product of the roadmap engine. The template below is the same document, emptied: open it, type directly on the sheet, print or save to PDF. Everything is local — no account, no upload.</p>
+    <div class="rows">
+      <div class="item">
+        <div class="nm">Dossier template</div>
+        <div class="ds">Editable A4 sheet with 30 / 60 / 90 plan, unlearn list and library.</div>
+        <div class="fm">HTML · A4</div>
+        <a class="dl" href="assets/templates/dossier-template.html">Open ↗</a>
+      </div>
+      <div class="item">
+        <div class="nm">Dossier sample</div>
+        <div class="ds">A completed dossier, exported from the live engine.</div>
+        <div class="fm">PDF · 96 KB</div>
+        <a class="dl" href="assets/templates/dossier-sample.pdf" download>Download ↓</a>
+      </div>
+      <div class="item">
+        <div class="nm">Roadmap engine</div>
+        <div class="ds">Build your own dossier in four steps on the live site.</div>
+        <div class="fm">WEB</div>
+        <a class="dl" href="https://diocese-trees.github.io/discreet/#/roadmap">Open ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="plates">
+    <div class="cat-head">
+      <div>
+        <span class="label">03 / Image</span>
+        <h2 class="display">PLATES</h2>
+      </div>
+      <span class="label">10 FILES · JPG</span>
+    </div>
+    <p class="intro">Grayscale photographic plates from the field: mockups, notes, frames, the handshake that opens the record. Free for editorial use with the credit line “D I S C R E E T / photographed for the initiative.”</p>
+    <div class="plates" id="plateGrid"></div>
+  </section>
+
+  <section class="cat" id="type">
+    <div class="cat-head">
+      <div>
+        <span class="label">04 / Voice</span>
+        <h2 class="display">TYPE STACK</h2>
+      </div>
+      <span class="label">WOFF2 · SIL OFL</span>
+    </div>
+    <p class="intro">Four families carry the brand. All are open-licensed and included here as WOFF2 for direct use on the web. Bebas speaks in headlines, Special Elite annotates, Pinyon signs, Cormorant feels.</p>
+    <div class="typeset">
+      <div class="type">
+        <div class="sample" style="font-family:'Bebas Neue',sans-serif">DIRECTION, NOT ADVICE</div>
+        <div class="meta">Bebas Neue 400 · Display · <a href="assets/type/BebasNeue.woff2" download>WOFF2 ↓</a></div>
+      </div>
+      <div class="type">
+        <div class="sample" style="font-family:'Special Elite',monospace;font-size:1.15rem;line-height:1.7">File 12 / the record is open.</div>
+        <div class="meta">Special Elite 400 · Metadata · <a href="assets/type/SpecialElite.woff2" download>WOFF2 ↓</a></div>
+      </div>
+      <div class="type">
+        <div class="sample" style="font-family:'Pinyon Script',cursive;font-size:4rem">Afshan</div>
+        <div class="meta">Pinyon Script 400 · Signatures · <a href="assets/type/PinyonScript.woff2" download>WOFF2 ↓</a></div>
+      </div>
+      <div class="type">
+        <div class="sample" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:2rem;line-height:1.4">Design needs to change.</div>
+        <div class="meta">Cormorant Garamond 400 italic · Notes · <a href="assets/type/CormorantItalic.woff2" download>WOFF2 ↓</a></div>
+      </div>
+    </div>
+    <p class="intro" style="margin-top:14px">Also included: <a href="assets/type/Cormorant.woff2" download style="border-bottom:1px solid #6E6E6E;color:#fff">Cormorant 400</a>, <a href="assets/type/CormorantSemiBold.woff2" download style="border-bottom:1px solid #6E6E6E;color:#fff">Cormorant 600</a>. Licences: SIL Open Font License 1.1 — free to use, embed and redistribute; do not sell the fonts themselves.</p>
+  </section>
+
+  <section class="cat" id="reading">
+    <div class="cat-head">
+      <div>
+        <span class="label">05 / Library</span>
+        <h2 class="display">THE SHELF</h2>
+      </div>
+      <span class="label">08 TITLES</span>
+    </div>
+    <p class="intro">Not a curriculum. The books that keep appearing in conversation with learners, in the order they tend to matter: resistance first, craft second, audience third, life last.</p>
+    <div class="shelf">
+      <div class="book"><div class="ix">01</div><div><div class="t">The War of Art</div><div class="a">Steven Pressfield</div></div></div>
+      <div class="book"><div class="ix">02</div><div><div class="t">So Good They Can’t Ignore You</div><div class="a">Cal Newport</div></div></div>
+      <div class="book"><div class="ix">03</div><div><div class="t">Show Your Work!</div><div class="a">Austin Kleon</div></div></div>
+      <div class="book"><div class="ix">04</div><div><div class="t">Bird by Bird</div><div class="a">Anne Lamott</div></div></div>
+      <div class="book"><div class="ix">05</div><div><div class="t">The Creative Act</div><div class="a">Rick Rubin</div></div></div>
+      <div class="book"><div class="ix">06</div><div><div class="t">Designing Your Life</div><div class="a">Bill Burnett &amp; Dave Evans</div></div></div>
+      <div class="book"><div class="ix">07</div><div><div class="t">Deep Work</div><div class="a">Cal Newport</div></div></div>
+      <div class="book"><div class="ix">08</div><div><div class="t">Steal Like an Artist</div><div class="a">Austin Kleon</div></div></div>
+    </div>
+  </section>
+
+  <section class="cat" id="use">
+    <div class="cat-head">
+      <div>
+        <span class="label">06 / Terms</span>
+        <h2 class="display">HOW TO USE</h2>
+      </div>
+    </div>
+    <div class="use">
+      <div class="card">
+        <span class="label">Permitted</span>
+        <p>Editorial coverage of D I S C R E E T, partnership decks, school and college presentations, learner portfolios, and internal documents — with the credit line <strong style="color:#fff">Designed by Afshan Sohrab — Master of Yin</strong>.</p>
+        <p>Plates may be cropped and set in grayscale. Marks may be scaled, never redrawn.</p>
+      </div>
+      <div class="card">
+        <span class="label">Not permitted</span>
+        <p>Merchandise, paid products, derivative logos, NFTs, or presenting the initiative as your own. The seal is not an avatar and does not belong inside another mark.</p>
+        <p>For anything outside this page, write to <strong style="color:#fff">growth.discreet@gmail.com</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="label">D I S C R E E T — resources</div>
+      <div class="display" style="margin-top:6px">THE OPEN SHELF</div>
+      <div class="label" style="margin-top:10px">growth.discreet@gmail.com</div>
+    </div>
+    <div style="text-align:right">
+      <div class="label">Designed by Afshan Sohrab — Master of Yin</div>
+      <div class="display" style="font-size:1.2rem;margin-top:6px">AFSHAN SOHRAB</div>
+      <div class="label" style="margin-top:8px">© 2026 D I S C R E E T</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const plates = [
+    ['frames-wall.jpg', 'Frames / wall'],
+    ['handshake-01.jpg', 'Handshake / 01'],
+    ['handshake-02.jpg', 'Handshake / 02'],
+    ['hadi-cover.jpg', 'Cover / lead'],
+    ['masters-banner.jpg', 'Masters / banner'],
+    ['mockup-polo.jpg', 'Mockup / polo 01'],
+    ['mockup-polo-02.jpg', 'Mockup / polo 02'],
+    ['notes-01.jpg', 'Notes / 01'],
+    ['notes-02.jpg', 'Notes / 02'],
+    ['gitech-badge.jpg', 'Badge / gitech'],
+  ]
+  document.getElementById('plateGrid').innerHTML = plates.map(([f, c]) => `
+    <figure class="plate">
+      <img src="assets/plates/${f}" alt="${c}" loading="lazy" />
+      <figcaption class="cap"><span>${c}</span><a href="assets/plates/${f}" download>JPG ↓</a></figcaption>
+    </figure>`).join('')
+</script>
+</body>
+</html>
